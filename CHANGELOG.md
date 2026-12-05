@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Upgraded `clap` `4.6.7` → `4.6.10`, `mime` `0.3.17` → `0.3.18`, and
+  `sentry` and `sentry-tracing` `0.49.5` → `0.49.6`, and refreshed the full
+  lockfile through Cargo. Every other direct dependency is already at its
+  latest release; `sozu-command-lib` and `sozu-client` requirements are
+  unchanged, but the refreshed lockfile resolves `sozu-client` `0.7.0` →
+  `0.7.1`, in which an expired request deadline wins over already buffered
+  `Processing` responses. The Sentry `ClientOptions` documentation links in
+  `example.config.toml` and `src/svc/logging.rs` now point at `0.49.6`.
+
 ## [0.5.3] - 2026-11-24
 
 ### Changed
