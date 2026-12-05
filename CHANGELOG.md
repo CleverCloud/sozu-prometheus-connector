@@ -18,6 +18,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Processing` responses. The Sentry `ClientOptions` documentation links in
   `example.config.toml` and `src/svc/logging.rs` now point at `0.49.6`.
 
+### Fixed
+
+- SIGTERM, which `systemctl stop` sends, now takes the same graceful exit path
+  as SIGINT (Ctrl-C): the connector logs `Gracefully halted`, drops the Sentry
+  guard, which flushes pending events within Sentry's shutdown timeout, and
+  exits with status 0, instead of being killed by the signal's default action.
+
 ## [0.5.3] - 2026-11-24
 
 ### Changed
