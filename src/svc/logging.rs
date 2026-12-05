@@ -30,7 +30,7 @@ pub struct SentryContext {
     /// The Data Source Name of our API, typically "https://something@glitchtip.corp.clever-cloud.com/xx"
     pub dsn: String,
     /// Possible values: "development" or "production",
-    /// see https://docs.rs/sentry/0.49.3/sentry/struct.ClientOptions.html#method.environment
+    /// see https://docs.rs/sentry/0.49.6/sentry/struct.ClientOptions.html#method.environment
     pub env: String,
 }
 
