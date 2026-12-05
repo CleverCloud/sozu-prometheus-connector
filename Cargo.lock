@@ -2580,9 +2580,9 @@ dependencies = [
 
 [[package]]
 name = "sozu-client"
-version = "0.7.1"
+version = "0.7.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "121e2acb5117712c7bc7388788da97e7fc4d7cc82d6213aabf5807603644f589"
+checksum = "6ad6a793fd57f89dd1c68daf556185df79b1a22568505c7d458dcbf8d09b2747"
 dependencies = [
  "async-trait",
  "bb8",
@@ -2598,9 +2598,9 @@ dependencies = [
 
 [[package]]
 name = "sozu-command-lib"
-version = "2.3.7"
+version = "2.3.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0ff4a988525af51e75e47ef8dbc3a5dc31864dffd51a713c57101a7edd2f787c"
+checksum = "4dc5fbe2ac76cc650406e9965e6f4cc5cff4a0b00dd59f59ef4a228f2e1d6bd3"
 dependencies = [
  "getrandom 0.4.3",
  "hex",
@@ -2630,7 +2630,7 @@ dependencies = [
 
 [[package]]
 name = "sozu-prometheus-connector"
-version = "0.5.3"
+version = "0.5.4"
 dependencies = [
  "axum",
  "clap",

@@ -7,21 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-12-05
+
 ### Changed
 
+- Upgraded `sozu-command-lib` `2.3.7` → `2.3.8` and `sozu-client` `0.7.0` →
+  `0.7.2` to align the connector's protocol types with Sōzu 2.3.8, which adds
+  the `ListenerHandoff` request and two `ServerConfig` fields. Since
+  `sozu-client` `0.7.1`, an expired request deadline wins over already
+  buffered `Processing` responses.
 - Upgraded `clap` `4.6.7` → `4.6.10`, `mime` `0.3.17` → `0.3.18`, and
   `sentry` and `sentry-tracing` `0.49.5` → `0.49.6`, and refreshed the full
   lockfile through Cargo. Every other direct dependency is already at its
-  latest release; `sozu-command-lib` and `sozu-client` requirements are
-  unchanged, but the refreshed lockfile resolves `sozu-client` `0.7.0` →
-  `0.7.1`, in which an expired request deadline wins over already buffered
-  `Processing` responses. The Sentry `ClientOptions` documentation links in
-  `example.config.toml` and `src/svc/logging.rs` now point at `0.49.6`.
+  latest release. The Sentry `ClientOptions` documentation links in
+  `example.config.toml` and `src/svc/logging.rs` point at `0.49.6`.
 
 ### Fixed
 
-- SIGTERM, which `systemctl stop` sends, now takes the same graceful exit path
-  as SIGINT (Ctrl-C): the connector logs `Gracefully halted`, drops the Sentry
+- SIGTERM, which `systemctl stop` sends, takes the same graceful exit path as
+  SIGINT (Ctrl-C): the connector logs `Gracefully halted`, drops the Sentry
   guard, which flushes pending events within Sentry's shutdown timeout, and
   exits with status 0, instead of being killed by the signal's default action.
 
@@ -160,7 +164,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Dead `replace_dots_with_underscores` helper (no call sites).
 
-[Unreleased]: https://github.com/CleverCloud/sozu-prometheus-connector/compare/v0.5.3...HEAD
+[Unreleased]: https://github.com/CleverCloud/sozu-prometheus-connector/compare/v0.5.4...HEAD
+[0.5.4]: https://github.com/CleverCloud/sozu-prometheus-connector/compare/v0.5.3...v0.5.4
 [0.5.3]: https://github.com/CleverCloud/sozu-prometheus-connector/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/CleverCloud/sozu-prometheus-connector/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/CleverCloud/sozu-prometheus-connector/compare/v0.5.0...v0.5.1
